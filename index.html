@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelajah Makhluk Hidup — IPA Kelas 7</title>
+<meta name="claude:search" content="E-learning interaktif IPA kelas 7 SMP tentang klasifikasi makhluk hidup dan lima kingdom. Siswa membaca materi, mengelompokkan organisme, mengerjakan kuis, dan melihat pembahasan.">
+<style>
+:root{color-scheme:light;--bg:#eef2fb;--card:#fff;--ink:#1c2550;--soft:#55608a;--main:#3b4cc0;--on:#fff;--tag:#ffb84d;--line:#c8cfee;--ok:#d6f2df;--no:#ffe0da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12152b;--card:#1c2140;--ink:#e9ebfa;--soft:#aab1d6;--main:#a5b0ff;--on:#12152b;--tag:#eaa63c;--line:#3a4275;--ok:#1d4a30;--no:#55291f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12152b;--card:#1c2140;--ink:#e9ebfa;--soft:#aab1d6;--main:#a5b0ff;--on:#12152b;--tag:#eaa63c;--line:#3a4275;--ok:#1d4a30;--no:#55291f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:.6em 0 .4em}
+h1{font-size:2.3rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+button.go,nav button[aria-current]{background:var(--main);border-color:var(--main);color:var(--on)}
+nav button{white-space:nowrap;font-size:.9rem}
+.box,details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.sel{background:var(--tag)!important;color:#1b2b22!important;border-color:var(--tag)!important}
+.bin{border-style:dashed;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{background:var(--ok)!important}.no{background:var(--no)!important}
+.row{display:flex;justify-content:space-between;gap:8px;margin:20px 0}
+.big{font-size:3rem;margin:0}
+</style>
+</head>
+<body>
+<main>
+<nav id="nav" aria-label="Bagian pembelajaran"></nav>
+<div id="view"></div>
+<div class="row" id="row"></div>
+</main>
+<script>
+const names=["Pembuka","Tujuan","Materi","Aktivitas","Kuis","Penutup"];
+const kingdoms=[
+["🦠 Monera","Bersel satu dan tidak memiliki membran inti (prokariotik). Contoh: bakteri Escherichia coli dan sianobakteri. Ada yang merugikan, ada yang berguna seperti bakteri pembuat yoghurt."],
+["🔬 Protista","Memiliki membran inti (eukariotik), umumnya bersel satu, sebagian bersel banyak. Contoh: Amoeba, Paramecium, Euglena, dan ganggang."],
+["🍄 Fungi (jamur)","Tidak berklorofil, sehingga tidak bisa membuat makanan sendiri. Makanan diserap dari lingkungan. Dinding selnya mengandung kitin. Contoh: ragi, jamur tiram, jamur tempe."],
+["🌿 Plantae (tumbuhan)","Bersel banyak, berklorofil, dan membuat makanan sendiri lewat fotosintesis. Contoh: lumut, paku, padi, mangga."],
+["🐘 Animalia (hewan)","Bersel banyak, tanpa dinding sel, dan memperoleh makanan dari organisme lain. Contoh: cacing, ikan, burung, gajah."]];
+const items=[["Bakteri yoghurt",0],["Sianobakteri",0],["Amoeba",1],["Euglena",1],["Jamur tiram",2],["Ragi",2],["Lumut",3],["Pohon mangga",3],["Cacing tanah",4],["Komodo",4]];
+const quiz=[
+["Apa tujuan utama klasifikasi makhluk hidup?",["Memberi harga pada organisme","Mempermudah mengenali dan mempelajari makhluk hidup","Menambah jumlah spesies"],1,"Pengelompokan berdasarkan ciri membuat makhluk hidup lebih mudah dikenali dan dipelajari."],
+["Urutan takson dari tertinggi ke terendah pada hewan adalah …",["Kingdom, filum, kelas, ordo, famili, genus, spesies","Spesies, genus, famili, ordo, kelas, filum, kingdom","Kingdom, kelas, filum, famili, ordo, spesies, genus"],0,"Semakin ke bawah, anggotanya makin sedikit dan makin mirip. Pada tumbuhan, filum disebut divisi."],
+["Penulisan nama ilmiah padi yang benar adalah …",["Oryza Sativa","oryza sativa","Oryza sativa (dicetak miring)"],2,"Binomial nomenklatur: genus diawali huruf kapital, penunjuk spesies huruf kecil, lalu dicetak miring."],
+["Organisme bersel satu tanpa membran inti termasuk kingdom …",["Protista","Monera","Fungi"],1,"Tidak adanya membran inti adalah ciri Monera."],
+["Mengapa jamur tidak digolongkan sebagai tumbuhan?",["Tidak berklorofil sehingga tidak berfotosintesis","Ukurannya selalu kecil","Tidak memiliki sel"],0,"Jamur menyerap makanan dari lingkungan."],
+["Organisme bersel banyak, berklorofil, dan berdinding sel termasuk …",["Animalia","Fungi","Plantae"],2,"Itu ciri tumbuhan."],
+["Amoeba termasuk kingdom …",["Animalia","Protista","Monera"],1,"Amoeba bersel satu dan memiliki membran inti."],
+["Nina menemukan organisme bersel banyak, bergerak aktif, dan memakan daun. Kelompoknya adalah …",["Animalia","Plantae","Fungi"],0,"Bersel banyak dan memakan organisme lain adalah ciri hewan."]];
+
+let page=0,picked=null,place={},checked=false,ans={},nama="";
+const view=document.getElementById("view"),nav=document.getElementById("nav"),row=document.getElementById("row");
+const score=()=>Object.keys(ans).filter(i=>ans[i]===quiz[i][2]).length;
+const sorted=()=>items.filter((x,i)=>place[i]===x[1]).length;
+
+const pages=[
+()=>`<h1>Jelajah Makhluk Hidup</h1><p>IPA · Klasifikasi Makhluk Hidup<br>Untuk siswa SMP/MTs kelas 7 (Fase D)</p>
+<div class="box"><b>Pengembang</b><br>Hafifah (NIM H0725311)<br>Abel (NIM H0725312)</div>
+<div class="box"><h3>Petunjuk penggunaan</h3><ol><li>Tulis namamu, lalu tekan “Mulai belajar”.</li><li>Ikuti bagian secara berurutan dengan tombol “Lanjut”. Menu di atas bisa dipakai untuk berpindah.</li><li>Pada materi, ketuk judul untuk membuka penjelasan.</li><li>Selesaikan aktivitas dan kuis, lalu lihat hasilmu.</li></ol></div>
+<p><label>Nama kamu<br><input id="nama" style="font:inherit;padding:8px;width:100%;max-width:320px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px"></label></p>
+<button class="go" data-go="1">Mulai belajar</button>`,
+()=>`<h2>Tujuan pembelajaran</h2><p>Setelah belajar, kamu mampu:</p><ol class="box" style="padding-left:36px"><li>menjelaskan tujuan klasifikasi makhluk hidup;</li><li>mengurutkan tingkatan takson dan menulis nama ilmiah dengan benar;</li><li>menyebutkan ciri lima kingdom;</li><li>mengelompokkan organisme ke dalam kingdom berdasarkan cirinya.</li></ol>
+<div class="box"><b>Pertanyaan pemantik:</b> Jamur tumbuh diam di tanah seperti tanaman. Apakah jamur termasuk tumbuhan?<details><summary>Lihat jawaban</summary>Bukan. Jamur tidak berklorofil, sehingga punya kingdom sendiri.</details></div>`,
+()=>`<h2>Materi</h2><div class="box"><h3>Mengapa dikelompokkan?</h3><p>Seperti buku di perpustakaan, makhluk hidup dikelompokkan berdasarkan persamaan dan perbedaan ciri agar mudah dikenali dan dipelajari.</p></div>
+<div class="box"><h3>Tingkatan takson (contoh: kucing)</h3>${[["Kingdom","Animalia"],["Filum","Chordata"],["Kelas","Mammalia"],["Ordo","Carnivora"],["Famili","Felidae"],["Genus","Felis"],["Spesies","Felis catus"]].map((t,i)=>`<div style="margin:4px ${i*4}%;text-align:center;border:2px solid var(--main);border-radius:8px">${t[0]}: <b>${t[1]}</b></div>`).join("")}</div>
+<div class="box"><h3>Nama ilmiah</h3><p>Carolus Linnaeus mempopulerkan sistem dua nama: <b>genus</b> (huruf awal kapital) dan <b>penunjuk spesies</b> (huruf kecil), dicetak miring. Contoh: <i>Oryza sativa</i> (padi).</p></div>
+<h3>Lima kingdom</h3>${kingdoms.map(k=>`<details><summary>${k[0]}</summary><p>${k[1]}</p></details>`).join("")}`,
+()=>`<h2>Aktivitas: kelompokkan!</h2><p>Seret kartu ke kelompoknya, atau ketuk kartu lalu ketuk kelompoknya.</p>
+<div class="chips box bin" data-bin="-1">${chips(-1)}</div>${kingdoms.map((k,b)=>`<div class="box bin" data-bin="${b}" tabindex="0"><b>${k[0]}</b><div class="chips">${chips(b)}</div></div>`).join("")}
+<button class="go" data-check>Periksa jawaban</button> <button data-reset>Ulangi</button>
+${checked?`<p class="box" role="status"><b>${sorted()} dari ${items.length} tepat.</b> ${sorted()==items.length?"Hebat, semua benar!":"Kartu merah belum tepat. Buka lagi ciri kingdom di Materi, lalu pindahkan."}</p>`:""}`,
+()=>`<h2>Kuis</h2><p>Terjawab ${Object.keys(ans).length} dari ${quiz.length}. Jawaban hanya bisa dipilih sekali.</p>${quiz.map((q,i)=>`<div class="box"><p><b>${i+1}. ${q[0]}</b></p>${q[1].map((o,j)=>`<button class="opt ${i in ans?(j==q[2]?"ok":j==ans[i]?"no":""):""}" data-q="${i}" data-a="${j}">${i in ans&&j==q[2]?"✔ ":i in ans&&j==ans[i]?"✘ ":""}${o}</button>`).join("")}${i in ans?`<p role="status">${ans[i]==q[2]?"Benar.":"Belum tepat."} ${q[3]}</p>`:""}</div>`).join("")}`,
+()=>{const n=Object.keys(ans).length,v=Math.round(score()/quiz.length*100);return `<h2>Hasil belajar <span id="who"></span></h2><div class="box">${n<quiz.length?`<p>Kamu baru menjawab ${n} dari ${quiz.length} soal. Selesaikan kuis untuk melihat nilai.</p><button data-go="4">Ke kuis</button>`:`<p class="big">${v}</p><p>${score()} dari ${quiz.length} soal benar. ${v>=75?"Bagus, kamu sudah memahami materi ini.":"Pelajari lagi materinya, lalu coba ulang kuis."}</p>`}<p>Aktivitas mengelompokkan: ${checked?sorted()+" dari "+items.length+" tepat":"belum diperiksa"}.</p></div>
+<div class="box"><h3>Rangkuman</h3><ul><li>Klasifikasi mempermudah mempelajari makhluk hidup.</li><li>Takson: kingdom, filum/divisi, kelas, ordo, famili, genus, spesies.</li><li>Nama ilmiah terdiri atas dua kata dan dicetak miring.</li><li>Lima kingdom: Monera, Protista, Fungi, Plantae, Animalia.</li></ul></div>
+<button class="go" data-again>Ulangi pembelajaran</button> <button data-end>Akhiri</button><p id="bye" role="status"></p>`}];
+
+function chips(b){return items.map((x,i)=>(place[i]??-1)===b?`<button draggable="true" data-item="${i}" class="${picked===i?"sel":""} ${checked&&b>=0?(x[1]===b?"ok":"no"):""}">${checked&&b>=0?(x[1]===b?"✔ ":"✘ "):""}${x[0]}</button>`:"").join("")}
+function render(){
+nav.innerHTML=names.map((n,i)=>`<button data-go="${i}" ${i===page?'aria-current="page"':""}>${n}</button>`).join("");
+view.innerHTML=pages[page]();
+row.innerHTML=(page?`<button data-go="${page-1}">Kembali</button>`:"<span></span>")+(page&&page<5?`<button class="go" data-go="${page+1}">Lanjut</button>`:"");
+const inp=document.getElementById("nama");if(inp){inp.value=nama;inp.oninput=()=>nama=inp.value}
+const who=document.getElementById("who");if(who)who.textContent=nama}
+function move(i,b){place[i]=b;picked=null;checked=false;render()}
+document.addEventListener("click",e=>{
+const t=e.target.closest("[data-go],[data-item],[data-bin],[data-check],[data-reset],[data-q],[data-again],[data-end]");if(!t)return;const d=t.dataset;
+if(d.go!==undefined){page=+d.go;render();scrollTo(0,0);return}
+if(d.item!==undefined)picked=+d.item;
+else if(d.bin!==undefined){if(picked!==null)move(picked,+d.bin);return}
+else if("check" in d)checked=true;
+else if("reset" in d){place={};picked=null;checked=false}
+else if(d.q!==undefined){if(!(d.q in ans))ans[d.q]=+d.a}
+else if("again" in d){page=0;place={};ans={};checked=false;picked=null}
+else if("end" in d){document.getElementById("bye").textContent="Terima kasih sudah belajar. Sampai jumpa! 🌱";return}
+render()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.bin!==undefined&&picked!==null)move(picked,+e.target.dataset.bin)});
+document.addEventListener("dragstart",e=>{const i=e.target.dataset?.item;if(i!==undefined)e.dataTransfer.setData("text",i)});
+document.addEventListener("dragover",e=>{if(e.target.closest("[data-bin]"))e.preventDefault()});
+document.addEventListener("drop",e=>{const b=e.target.closest("[data-bin]");if(!b)return;e.preventDefault();const i=e.dataTransfer.getData("text");if(i!=="")move(+i,+b.dataset.bin)});
+render();
+</script>
+</body>
+</html>
